@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Overused Grotesk"; src: url("/fonts/og.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+@theme {
+  --font-sans: "Overused Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Overused Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #0a0a0a;
+  --color-ink2: #141412;
+  --color-ink3: #1d1c1a;
+  --color-paper: #f5f3ee;
+  --color-mute: #8d8a82;
+  --color-line: #2a2926;
+  --color-amber: #fdb72e;
+  --color-amber2: #ffd479;
+  --color-amberSoft: #3a2c0c;
+}
+
+html { background: var(--color-ink); color: var(--color-paper); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--color-amber); color: var(--color-ink); }
+.tnum { font-variant-numeric: tabular-nums; }
+.kin { font-weight: 700; letter-spacing: -0.05em; }
+.deva { font-family: var(--font-deva); }
+.thin-scroll { scrollbar-width: thin; scrollbar-color: #3a3935 transparent; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.rise { animation: rise 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.marquee:hover .track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none !important; }
+  .track { animation: none !important; }
+}
